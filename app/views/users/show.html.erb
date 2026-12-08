@@ -1,0 +1,27 @@
+<h1 class="text-center mt-4"><%= @user.username %>'s Profile</h1>
+<div class="text-center mt-4">
+  <%= gravatar_for @user, size: 200 %>
+</div>
+
+<div class="container">
+  <div class="row justify-content-md-center">
+    <div class="col-6 mt-4">
+      <div class="card text-center shadow bg-white rounded">
+        <div class="card-body">
+          <p class="card-text"><strong>Username:</strong> <%= @user.username %></p>
+          <p class="card-text"><strong>Email:</strong> <%= @user.email %></p>
+          <p class="card-text"><strong>Articles:</strong> <%= @articles.count %></p>
+          <p class="card-text text-muted">Member since <%= @user.created_at.strftime("%d %b %Y") %></p>
+          <%= link_to "Edit Profile", edit_user_path(@user), class: "btn btn-outline-info" %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<h3 class="text-center mt-5">Articles</h3>
+<% if @articles.any? %>
+  <%= render 'articles/article' %>
+<% else %>
+  <p class="text-center text-muted">This user hasn't written any articles yet.</p>
+<% end %>
