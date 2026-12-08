@@ -1,13 +1,11 @@
 class ArticlesController < ApplicationController
-    before_action :set_article, only: [:show, :edit, :update, :destroy] 
+    before_action :set_article, only: [ :show, :edit, :update, :destroy ]
     def show
-        
     end
     def index
         @articles = Article.all
     end
     def edit
-        
     end
     def new
         @article = Article.new
@@ -19,7 +17,7 @@ class ArticlesController < ApplicationController
             flash[:notice] = "Article was successfully created"
             redirect_to article_path(@article)
         else
-            render 'new', status: :unprocessable_entity
+            render "new", status: :unprocessable_entity
         end
     end
     def update
@@ -27,7 +25,7 @@ class ArticlesController < ApplicationController
             flash[:notice] = "Article was successfully updated"
             redirect_to article_path(@article)
         else
-            render 'edit', status: :unprocessable_entity
+            render "edit", status: :unprocessable_entity
         end
     end
     def destroy
