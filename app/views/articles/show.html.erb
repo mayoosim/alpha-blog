@@ -4,7 +4,12 @@
         <div class="col-8 mt-4">
             <div class="card text-center shadow mb-5 bg-white rounded">
                 <div class="card-header fst-italic">
-                    By <%= @article.user.username if @article.user %>
+                    <% if @article.user %>
+                        <%= link_to user_path(@article.user) do %>
+                            <%= gravatar_for @article.user, size: 60 %>
+                        <% end %>
+                        By <%= link_to @article.user.username, user_path(@article.user) %>
+                    <% end %>
                 </div>
                 <div class="card-body">
                     <p class="card-text"><%= simple_format(@article.description) %></p>
